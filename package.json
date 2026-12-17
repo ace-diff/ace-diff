@@ -1,6 +1,6 @@
 {
   "name": "ace-diff",
-  "version": "4.0.1",
+  "version": "4.0.2",
   "description": "A diff/merging wrapper for Ace Editor built on google-diff-match-patch",
   "type": "module",
   "engines": {
