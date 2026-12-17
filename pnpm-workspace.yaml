@@ -1,6 +1,24 @@
 # These workspace settings are necessary for proper Cypress functionality in pnpm v10+
 # Reference: https://docs.cypress.io/app/references/advanced-installation#Troubleshoot-installation
 # esbuild is included for the tsdown bundler
+# allowBuilds is used by pnpm v11+, onlyBuiltDependencies by pnpm v10
+allowBuilds:
+  '@parcel/watcher': false
+  cypress: true
+  esbuild: true
+
+minimumReleaseAgeExclude:
+  - '@typescript-eslint/eslint-plugin@8.73.0'
+  - '@typescript-eslint/parser@8.73.0'
+  - '@typescript-eslint/project-service@8.73.0'
+  - '@typescript-eslint/scope-manager@8.73.0'
+  - '@typescript-eslint/tsconfig-utils@8.73.0'
+  - '@typescript-eslint/type-utils@8.73.0'
+  - '@typescript-eslint/types@8.73.0'
+  - '@typescript-eslint/typescript-estree@8.73.0'
+  - '@typescript-eslint/utils@8.73.0'
+  - '@typescript-eslint/visitor-keys@8.73.0'
+
 onlyBuiltDependencies:
   - cypress
   - esbuild
