@@ -8,24 +8,19 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Setup Node.js
-        uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
 
       - name: Install pnpm
-        uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5.0.0
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
-          version: 10
+          version: 11
 
       - name: Install dependencies
-        run: |
-          pnpm install
-          pnpm add @parcel/rust-linux-x64-gnu
-          pnpm add @parcel/watcher-linux-x64-glibc
-          pnpm add @swc/core-linux-x64-gnu
-          pnpm add lightningcss-linux-x64-gnu
+        run: pnpm install --frozen-lockfile
 
       - name: Install Cypress binary
         run: pnpm exec cypress install
@@ -44,17 +39,11 @@ jobs:
       - name: Check Types (attw)
         run: pnpm run attw
 
-      - name: Run static server in the background
-        run: pnpm run serve &
-
-      - name: Wait for server
-        run: sleep 5
-
       - name: Run tests
         run: pnpm test
 
       - name: Upload Cypress artifacts on failure
-        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
           name: cypress-artifacts

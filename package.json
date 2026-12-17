@@ -76,13 +76,14 @@
     "@typescript-eslint/parser": "^8.76.0",
     "ace-builds": "^1.45.2",
     "cypress": "^16.6.0",
-    "eslint": "10.15.0",
+    "eslint": "10.17.0",
     "globals": "^17.15.0",
     "prettier": "^3.10.3",
-    "sass": "1.108.2",
+    "sass": "1.109.0",
     "start-server-and-test": "^3.0.13",
-    "tsdown": "0.23.7",
+    "tsdown": "0.23.10",
     "typescript": "^6.0.3",
+    "unrun": "^0.3.1",
     "vite": "^8.4.4"
   }
 }
